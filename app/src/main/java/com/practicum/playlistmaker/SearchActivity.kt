@@ -37,11 +37,10 @@ class SearchActivity : AppCompatActivity() {
     private lateinit var searchHistory: SearchHistory
 
     private val trackAdapter = TrackAdapter { track ->
-        searchHistory.addTrack(track)
+        openAudioPlayer(track)
     }
     private val historyAdapter = TrackAdapter { track ->
-        searchHistory.addTrack(track)
-        updateSearchHistoryVisibility()
+        openAudioPlayer(track)
     }
     private val iTunesApi: ITunesApi by lazy {
         Retrofit.Builder()
@@ -229,6 +228,12 @@ class SearchActivity : AppCompatActivity() {
         val historyTracks = searchHistory.getTracks()
         historyAdapter.updateTracks(historyTracks)
         historyLayout.visibility = if (historyTracks.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun openAudioPlayer(track: Track) {
+        searchHistory.addTrack(track)
+        updateSearchHistoryVisibility()
+        startActivity(AudioPlayerActivity.createIntent(this, track))
     }
 
     private fun cancelCurrentCall() {

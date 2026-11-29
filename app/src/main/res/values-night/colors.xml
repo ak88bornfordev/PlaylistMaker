@@ -3,4 +3,5 @@
     <!-- Поисковая строка в тёмной теме: белое поле -->
     <color name="search_field_bg">#FFFFFF</color>
     <color name="search_hint">#1A1B22</color>
+    <color name="player_secondary_button_background">#535459</color>
 </resources>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSecondary"
+    tools:context=".AudioPlayerActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageButton
+            android:id="@+id/back_button"
+            style="@style/BackButtonStyle"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="4dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/artworkImageView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="84dp"
+            android:layout_marginEnd="24dp"
+            android:contentDescription="@string/track_artwork_description"
+            android:scaleType="fitCenter"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_track_placeholder" />
+
+        <TextView
+            android:id="@+id/trackNameTextView"
+            style="@style/PlayerTrackTitleStyle"
+            android:layout_width="0dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/artworkImageView"
+            tools:text="Yesterday (Remastered 2009)" />
+
+        <TextView
+            android:id="@+id/artistNameTextView"
+            style="@style/PlayerArtistStyle"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/trackNameTextView"
+            tools:text="The Beatles" />
+
+        <ImageButton
+            android:id="@+id/playButton"
+            android:layout_width="83dp"
+            android:layout_height="83dp"
+            android:layout_marginTop="38dp"
+            android:background="@drawable/bg_player_play_button"
+            android:contentDescription="@string/play"
+            android:scaleType="centerInside"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/artistNameTextView"
+            app:srcCompat="@drawable/ic_play"
+            app:tint="?attr/colorSecondary" />
+
+        <ImageButton
+            android:id="@+id/addToPlaylistButton"
+            android:layout_width="51dp"
+            android:layout_height="51dp"
+            android:layout_marginStart="24dp"
+            android:background="@drawable/bg_player_secondary_button"
+            android:contentDescription="@string/add_to_playlist"
+            android:scaleType="centerInside"
+            app:layout_constraintBottom_toBottomOf="@id/playButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/playButton"
+            app:srcCompat="@drawable/ic_add_to_playlist"
+            app:tint="@color/yp_white" />
+
+        <ImageButton
+            android:id="@+id/addToFavoritesButton"
+            android:layout_width="51dp"
+            android:layout_height="51dp"
+            android:layout_marginEnd="24dp"
+            android:background="@drawable/bg_player_secondary_button"
+            android:contentDescription="@string/add_to_favorites"
+            android:scaleType="centerInside"
+            app:layout_constraintBottom_toBottomOf="@id/playButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/playButton"
+            app:srcCompat="@drawable/ic_favorite_border"
+            app:tint="@color/yp_white" />
+
+        <TextView
+            android:id="@+id/playbackProgressTextView"
+            style="@style/PlayerProgressStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/playback_progress_placeholder"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/playButton" />
+
+        <TextView
+            android:id="@+id/durationLabel"
+            style="@style/PlayerInfoLabelStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="39dp"
+            android:text="@string/player_duration"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/playbackProgressTextView" />
+
+        <TextView
+            android:id="@+id/durationTextView"
+            style="@style/PlayerInfoValueStyle"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/durationLabel"
+            app:layout_constraintTop_toTopOf="@id/durationLabel"
+            tools:text="5:35" />
+
+        <TextView
+            android:id="@+id/albumLabel"
+            style="@style/PlayerInfoLabelStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/player_album"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/durationLabel" />
+
+        <TextView
+            android:id="@+id/albumTextView"
+            style="@style/PlayerInfoValueStyle"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/albumLabel"
+            app:layout_constraintTop_toTopOf="@id/albumLabel"
+            tools:text="Yesterday (Remastered 2009)" />
+
+        <TextView
+            android:id="@+id/yearLabel"
+            style="@style/PlayerInfoLabelStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/player_year"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/albumLabel" />
+
+        <TextView
+            android:id="@+id/yearTextView"
+            style="@style/PlayerInfoValueStyle"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/yearLabel"
+            app:layout_constraintTop_toTopOf="@id/yearLabel"
+            tools:text="1965" />
+
+        <TextView
+            android:id="@+id/genreLabel"
+            style="@style/PlayerInfoLabelStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/player_genre"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/yearLabel" />
+
+        <TextView
+            android:id="@+id/genreTextView"
+            style="@style/PlayerInfoValueStyle"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/genreLabel"
+            app:layout_constraintTop_toTopOf="@id/genreLabel"
+            tools:text="Rock" />
+
+        <TextView
+            android:id="@+id/countryLabel"
+            style="@style/PlayerInfoLabelStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="28dp"
+            android:text="@string/player_country"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/genreLabel" />
+
+        <TextView
+            android:id="@+id/countryTextView"
+            style="@style/PlayerInfoValueStyle"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/countryLabel"
+            app:layout_constraintTop_toTopOf="@id/countryLabel"
+            tools:text="Великобритания" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

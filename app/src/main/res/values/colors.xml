@@ -10,4 +10,5 @@
     <!-- Поисковая строка (в values-night свои значения) -->
     <color name="search_field_bg">#E6E8EB</color>
     <color name="search_hint">#AEAFB4</color>
+    <color name="player_secondary_button_background">#C5C6C7</color>
 </resources>

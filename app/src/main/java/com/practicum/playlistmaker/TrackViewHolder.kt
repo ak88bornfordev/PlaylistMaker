@@ -8,8 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 class TrackViewHolder(parent: ViewGroup) : RecyclerView.ViewHolder(
     LayoutInflater.from(parent.context).inflate(R.layout.item_track, parent, false)
@@ -26,9 +24,7 @@ class TrackViewHolder(parent: ViewGroup) : RecyclerView.ViewHolder(
     fun bind(model: Track) {
         trackName.text = model.trackName.orEmpty()
         artistName.text = model.artistName.orEmpty()
-        trackTime.text = model.trackTimeMillis?.let { millis ->
-            SimpleDateFormat("mm:ss", Locale.getDefault()).format(millis)
-        }.orEmpty()
+        trackTime.text = model.formattedDuration
 
         Glide.with(itemView)
             .load(model.artworkUrl100)
