@@ -1,9 +1,11 @@
 package com.practicum.playlistmaker
 
-import java.io.Serializable
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 import java.text.SimpleDateFormat
 import java.util.Locale
 
+@Parcelize
 data class Track(
     val trackName: String?,
     val artistName: String?,
@@ -14,7 +16,7 @@ data class Track(
     val releaseDate: String? = null,
     val primaryGenreName: String? = null,
     val country: String? = null,
-) : Serializable {
+) : Parcelable {
     val formattedDuration: String
         get() = trackTimeMillis?.let {
             SimpleDateFormat("mm:ss", Locale.getDefault()).format(it)

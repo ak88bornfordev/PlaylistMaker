@@ -2,13 +2,13 @@ package com.practicum.playlistmaker
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.IntentCompat
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
@@ -22,12 +22,7 @@ class AudioPlayerActivity : AppCompatActivity() {
 
         findViewById<ImageButton>(R.id.back_button).setOnClickListener { finish() }
 
-        val track = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getSerializableExtra(EXTRA_TRACK, Track::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            intent.getSerializableExtra(EXTRA_TRACK) as? Track
-        }
+        val track = IntentCompat.getParcelableExtra(intent, EXTRA_TRACK, Track::class.java)
         if (track == null) {
             finish()
             return
