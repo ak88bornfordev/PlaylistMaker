@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Для поисковых запросов и загрузки обложек треков -->
+    <!-- Для поисковых запросов, загрузки обложек и воспроизведения отрывков треков -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application

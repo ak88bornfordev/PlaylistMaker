@@ -68,6 +68,7 @@
             android:layout_marginTop="38dp"
             android:background="@drawable/bg_player_play_button"
             android:contentDescription="@string/play"
+            android:enabled="false"
             android:scaleType="centerInside"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

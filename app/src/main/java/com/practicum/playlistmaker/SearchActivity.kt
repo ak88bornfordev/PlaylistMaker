@@ -2,6 +2,8 @@ package com.practicum.playlistmaker
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
@@ -12,6 +14,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
@@ -26,6 +29,11 @@ class SearchActivity : AppCompatActivity() {
     private var searchText: String = SEARCH_TEXT_DEF
     private var lastQuery: String = SEARCH_TEXT_DEF
     private var currentCall: Call<TracksResponse>? = null
+    private var isClickAllowed = true
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val searchRunnable = Runnable { searchTracks(searchText) }
+    private val clickDebounceRunnable = Runnable { isClickAllowed = true }
 
     private lateinit var searchEditText: EditText
     private lateinit var tracksRecyclerView: RecyclerView
@@ -34,13 +42,14 @@ class SearchActivity : AppCompatActivity() {
     private lateinit var placeholderText: TextView
     private lateinit var retryButton: Button
     private lateinit var historyLayout: View
+    private lateinit var progressBar: ProgressBar
     private lateinit var searchHistory: SearchHistory
 
     private val trackAdapter = TrackAdapter { track ->
-        openAudioPlayer(track)
+        if (clickDebounce()) openAudioPlayer(track)
     }
     private val historyAdapter = TrackAdapter { track ->
-        openAudioPlayer(track)
+        if (clickDebounce()) openAudioPlayer(track)
     }
     private val iTunesApi: ITunesApi by lazy {
         Retrofit.Builder()
@@ -62,6 +71,7 @@ class SearchActivity : AppCompatActivity() {
         placeholderText = findViewById(R.id.placeholderText)
         retryButton = findViewById(R.id.retryButton)
         historyLayout = findViewById(R.id.historyLayout)
+        progressBar = findViewById(R.id.progressBar)
         val historyRecyclerView = findViewById<RecyclerView>(R.id.historyRecyclerView)
         val clearHistoryButton = findViewById<Button>(R.id.clearHistoryButton)
         val clearButton = findViewById<ImageView>(R.id.clearButton)
@@ -110,8 +120,11 @@ class SearchActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 clearButton.visibility = clearButtonVisibility(s)
                 searchText = s?.toString() ?: SEARCH_TEXT_DEF
+                handler.removeCallbacks(searchRunnable)
                 if (s.isNullOrEmpty()) {
                     clearSearchResults()
+                } else {
+                    handler.postDelayed(searchRunnable, SEARCH_DEBOUNCE_DELAY)
                 }
                 updateSearchHistoryVisibility()
             }
@@ -134,11 +147,14 @@ class SearchActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        handler.removeCallbacks(searchRunnable)
+        handler.removeCallbacks(clickDebounceRunnable)
         cancelCurrentCall()
         super.onDestroy()
     }
 
     private fun searchTracks(query: String) {
+        handler.removeCallbacks(searchRunnable)
         val normalizedQuery = query.trim()
         if (normalizedQuery.isEmpty()) {
             clearSearchResults()
@@ -150,6 +166,8 @@ class SearchActivity : AppCompatActivity() {
         trackAdapter.updateTracks(emptyList())
         tracksRecyclerView.visibility = View.GONE
         placeholderLayout.visibility = View.GONE
+        historyLayout.visibility = View.GONE
+        progressBar.visibility = View.VISIBLE
 
         val call = iTunesApi.search(normalizedQuery)
         currentCall = call
@@ -183,6 +201,7 @@ class SearchActivity : AppCompatActivity() {
 
     private fun showTracks(tracks: List<Track>) {
         trackAdapter.updateTracks(tracks)
+        progressBar.visibility = View.GONE
         placeholderLayout.visibility = View.GONE
         tracksRecyclerView.visibility = View.VISIBLE
     }
@@ -205,6 +224,7 @@ class SearchActivity : AppCompatActivity() {
 
     private fun showPlaceholder(imageRes: Int, messageRes: Int, showRetry: Boolean) {
         trackAdapter.updateTracks(emptyList())
+        progressBar.visibility = View.GONE
         tracksRecyclerView.visibility = View.GONE
         placeholderImage.setImageResource(imageRes)
         placeholderText.setText(messageRes)
@@ -213,8 +233,10 @@ class SearchActivity : AppCompatActivity() {
     }
 
     private fun clearSearchResults() {
+        handler.removeCallbacks(searchRunnable)
         cancelCurrentCall()
         trackAdapter.updateTracks(emptyList())
+        progressBar.visibility = View.GONE
         tracksRecyclerView.visibility = View.GONE
         placeholderLayout.visibility = View.GONE
     }
@@ -228,6 +250,15 @@ class SearchActivity : AppCompatActivity() {
         val historyTracks = searchHistory.getTracks()
         historyAdapter.updateTracks(historyTracks)
         historyLayout.visibility = if (historyTracks.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun clickDebounce(): Boolean {
+        if (!isClickAllowed) return false
+
+        isClickAllowed = false
+        handler.removeCallbacks(clickDebounceRunnable)
+        handler.postDelayed(clickDebounceRunnable, CLICK_DEBOUNCE_DELAY)
+        return true
     }
 
     private fun openAudioPlayer(track: Track) {
@@ -255,5 +286,7 @@ class SearchActivity : AppCompatActivity() {
         private const val SEARCH_TEXT_DEF = ""
         private const val SEARCH_HISTORY_PREFERENCES = "search_history_preferences"
         private const val ITUNES_BASE_URL = "https://itunes.apple.com"
+        private const val SEARCH_DEBOUNCE_DELAY = 2_000L
+        private const val CLICK_DEBOUNCE_DELAY = 1_000L
     }
 }
